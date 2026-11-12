@@ -75,10 +75,27 @@ No step-by-step instructions. Just the problem, the playground, and your skills.
 This is the closest you can get to production incidents - without risking production.
 ::
 
-::image-box
+::step-video
 ---
-:src: __static__/challenge-example-rev2.png
-:alt: 'Challenge example: Troubleshoot a Kubernetes Pod With a Faulty Init Sequence.'
+kind: challenge
+src: /images/challenge-solving-kubernetes.mp4
+poster: /images/challenge-solving-kubernetes.webp
+steps:
+- at: 0
+  title: "Read the task"
+- at: 7.9
+  title: "Start the playground"
+  speed: 7
+- at: 13.9
+  title: "Find the Pod"
+- at: 16.4
+  title: "Need a hint?"
+- at: 26.7
+  title: "Copy the config in"
+- at: 35
+  title: "Copy the binary out"
+- at: 39.6
+  title: "Challenge solved!"
 ---
 ::
 

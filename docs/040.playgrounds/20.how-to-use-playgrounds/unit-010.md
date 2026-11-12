@@ -13,12 +13,22 @@ Starting a playground from the browser is the easiest way.
 4. Wait for the playground to warm up and boot (usually 5-60 seconds).
 5. Use the opened web terminal with an SSH session to the playground.
 
-::image-box
+::step-video
 ---
-:src: __static__/start-playground-from-browser.gif
-:alt: "Start a playground from the browser: Select a playground, click 'Start', wait for the playground to boot, and use the opened web terminal with an SSH session to the playground."
-:border: 'border border-slate-400'
-:radius: 'lg'
+kind: playground
+src: /images/playground-tour.mp4
+poster: /images/playground-tour.webp
+steps:
+- at: 0
+  title: "Start a playground"
+- at: 2.8
+  title: "Boot four VMs"
+- at: 7.6
+  title: "Run kubectl"
+- at: 17.9
+  title: "Open the explorer"
+- at: 24.3
+  title: "Explore the cluster"
 ---
 ::
 

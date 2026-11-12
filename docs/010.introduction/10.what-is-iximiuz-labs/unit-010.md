@@ -20,8 +20,29 @@ Our [Playgrounds](/docs/playgrounds/what-are-playgrounds) are fast-booting Linux
 You can start a playground right from your browser or via a handy CLI tool called [labctl](/docs/playgrounds/how-to-use-playgrounds#cli).
 Once up and running, accessing a playground is no different from SSH-ing into a remote server rented from your favorite VPS or Cloud provider.
 
+::step-video
+---
+kind: playground
+src: /images/playground-tour.mp4
+poster: /images/playground-tour.webp
+steps:
+- at: 0
+  title: "Start a playground"
+- at: 2.8
+  title: "Boot four VMs"
+- at: 7.6
+  title: "Run kubectl"
+- at: 17.9
+  title: "Open the explorer"
+- at: 24.3
+  title: "Explore the cluster"
+---
+::
+
+::highlight
 Install software, break things, debug, rebuild, try multi-VM, multi-network, multi-disk setups - and then throw the environment away
 (or keep it, if you're on a plan with [persistence](/docs/playgrounds/persistent-playgrounds)).
+::
 
 ::slide-show
 ---
@@ -47,6 +68,31 @@ On top of Playgrounds, iximiuz Labs offers a **growing collection of learning ma
 - [Courses](/docs/learning-materials/courses) - guided sequences that combine lessons with hands-on completion criteria
 - [Skill Paths](/docs/learning-materials/skill-paths) - focused learning paths to acquire or hone specific skills or technologies
 - [Roadmaps](/docs/learning-materials/roadmaps) - broader learning journeys to master a certain domain (Linux, Docker, or Kubernetes)
+
+::step-video
+---
+kind: challenge
+src: /images/challenge-solving-networking.mp4
+poster: /images/challenge-solving-networking.webp
+steps:
+- at: 0
+  title: "Read the task"
+- at: 7.9
+  title: "Start the playground"
+- at: 13.4
+  title: "Look around"
+- at: 15.6
+  title: "Need a hint?"
+- at: 25.4
+  title: "Create the namespace"
+- at: 33.6
+  title: "Look inside it"
+- at: 37.7
+  title: "Save the answer"
+- at: 43.1
+  title: "Challenge solved!"
+---
+::
 
 ::highlight
 The ultimate goal is simple: **learn the fundamentals by doing** -

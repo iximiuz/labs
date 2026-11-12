@@ -26,10 +26,36 @@ For example, a Challenge may ask you to:
 - [Enable Internet access for a private network with a NAT gateway](/challenges?category=networking&tag=nat)
 - [Troubleshoot a failing Kubernetes Pod](/challenges?category=kubernetes&tag=sidecar)
 
-::image-box
+Here is what solving a Challenge looks like from start to finish:
+
+::step-video
 ---
-:src: __static__/iximiuz-labs-challenges-rev2.png
-:alt: 'iximiuz Labs Challenges are bite-sized, hands-on problems for practicing Linux, Docker, Kubernetes, and networking by solving realistic problems in interactive Playgrounds.'
+kind: challenge
+src: /images/challenge-solving.mp4
+poster: /images/challenge-solving.webp
+steps:
+- at: 0
+  title: "Read the task"
+- at: 6.2
+  title: "Start the playground"
+  speed: 7
+- at: 9.1
+  title: "Reproduce the failure"
+- at: 25.8
+  title: "Need a hint?"
+- at: 37.3
+  title: "Check the dependencies"
+- at: 46.5
+  title: "Find the missing package"
+- at: 50.8
+  title: "Install the library"
+- at: 69.7
+  title: "Verify the fix"
+- at: 79.4
+  title: "Run the checks"
+  speed: 4
+- at: 81.8
+  title: "Challenge solved!"
 ---
 ::
 

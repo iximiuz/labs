@@ -27,6 +27,7 @@ The author picks and orders these so that, by working through the path, you deve
 ---
 :src: __static__/SkillPaths.png
 :alt: "Skill Paths are curated, focused sequences of Challenges, Tutorials, and diagrams built around a single practical skill."
+:radius: 'lg'
 ---
 
 Browse the [collection of Skill Paths](/skill-paths) and pick one to start building your skills.

@@ -16,6 +16,25 @@ You can use iximiuz Labs playgrounds to:
 - Create your public DevOps portfolio (CodePen/StackBlitz, but for Linux projects)
 - Experiment with new tools, confine coding agents, do security research, and whatnot.
 
+::step-video
+---
+kind: playground
+src: /images/playground-tour.mp4
+poster: /images/playground-tour.webp
+steps:
+- at: 0
+  title: "Start a playground"
+- at: 2.8
+  title: "Boot four VMs"
+- at: 7.6
+  title: "Run kubectl"
+- at: 17.9
+  title: "Open the explorer"
+- at: 24.3
+  title: "Explore the cluster"
+---
+::
+
 ## Playgrounds in a nutshell
 
 At its simplest, a playground is just a VM running on a large bare-metal server.

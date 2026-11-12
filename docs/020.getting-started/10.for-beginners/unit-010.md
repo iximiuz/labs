@@ -13,17 +13,46 @@ starting from the top, and always following the links to the theoretical materia
 And of course, don't forget to check the Solution sections if you get stuck or even if you've solved the challenge -
 there might be an alternative or simpler way, and the editorial solutions may shed some extra light on what's going on under the hood.
 
-::image-box
+::step-video
 ---
-:src: __static__/Roadmap-rev2.png
-:alt: Docker Roadmap
+kind: challenge
+src: /images/challenge-solving-docker.mp4
+poster: /images/challenge-solving-docker.webp
+steps:
+- at: 0
+  title: "Read the task"
+- at: 7.8
+  title: "Start the playground"
+  speed: 2
+- at: 13.2
+  title: "Need a hint?"
+- at: 24
+  title: "Run it in the background"
+- at: 31.5
+  title: "Read its logs"
+- at: 35.2
+  title: "Answer the question"
+- at: 40.5
+  title: "Re-attach to it"
+- at: 45.6
+  title: "Stop it with Ctrl+C"
+- at: 47.8
+  title: "Challenge solved!"
 ---
-Roadmap: [Docker The Hands-on Way](/roadmaps/docker)
 ::
 
 While going through the roadmap materials, you'll get to solve [many practical Linux problems](/challenges?filter=all&category=linux).
 Some in the form of complementary challenges, some as subtasks of Docker-focused challenges.
 In any case, you'll become much more fluent and confident in using the terminal and operating servers.
+
+::image-box
+---
+:src: __static__/Roadmap-rev2.png
+:alt: Docker Roadmap
+:radius: 'lg'
+---
+Roadmap: [Docker The Hands-on Way](/roadmaps/docker)
+::
 
 ## Networking
 

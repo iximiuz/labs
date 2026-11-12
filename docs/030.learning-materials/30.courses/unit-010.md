@@ -24,6 +24,7 @@ Between (or within) Lessons, a Course points you at Challenges - bite-sized prob
 ---
 :src: __static__/Course.png
 :alt: "Course example: ​Computer Networking Fundamentals For Developers​"
+:radius: 'lg'
 ---
 
 Course example: [​Computer Networking Fundamentals For Developers​](/courses/computer-networking-fundamentals)

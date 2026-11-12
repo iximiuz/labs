@@ -20,14 +20,36 @@ When you start a session, the page opens in a split view:
 
 Each rep asks for one concrete action. There is no "check" button and nothing to copy-paste: the trainer observes the system from the outside (which shells are open, their working directories, which commands were executed, which files, processes, and ports exist) and completes the rep the moment the system state changes. Because nothing is injected into your shell, the skills you practice transfer one-to-one to any real terminal.
 
-::image-box
+::step-video
 ---
-:src: __static__/sample-shellgym.png
-:alt: "A Shell Gym session: a plain terminal on the left, and the gym's UI on the right showing the current rep, its progress, and a hint."
+kind: shell-gym
+src: /images/shell-gym-session.mp4
+poster: /images/shell-gym-session.webp
+steps:
+- at: 0
+  title: "Start a practice session"
+- at: 2.8
+  title: "Boot a Linux machine"
+  speed: 10
+- at: 5.3
+  title: "Read the briefing"
+- at: 10.2
+  title: "Get your first task"
+- at: 12.4
+  title: "Type the command, get feedback"
+- at: 15.7
+  title: "Move on to the next task"
+- at: 21.1
+  title: "And the next"
+- at: 26.8
+  title: "11 more tasks"
+  speed: 31
+- at: 31
+  title: "Done! Practice again in a few days"
 ---
+::
 
 Browse the [collection of Shell Gyms](/shell-gyms) and pick one to start building your reflexes.
-::
 
 ## Spaced repetition
 
