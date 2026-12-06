@@ -126,6 +126,20 @@ labctl playground machine restart <play-id> <machine>   # boot a STOPPED machine
   In the browser, the machine's terminal tabs show a "Machine ... is stopped" placeholder with a restart button.
 - `restart` is the counterpart of `stop` - it boots the stopped machine back up (the placeholder's restart button does the same).
 
+Both `reboot` and `restart` accept an `--lsm` flag to boot the machine with another
+[Linux Security Module](/docs/custom-playgrounds/manifest-reference#kernel-lsm) - handy for checking how a workload behaves
+with AppArmor or SELinux on, and for flipping SELinux between permissive and enforcing:
+
+```sh
+labctl playground machine reboot  <play-id> <machine> --lsm selinux-enforcing
+labctl playground machine restart <play-id> <machine> --lsm apparmor
+labctl playground machine reboot  <play-id> <machine> --lsm none   # turn the LSM off
+```
+
+Without the flag, the machine keeps its current LSM. The LSM has to match the machine's rootfs image
+(AppArmor for the Debian/Ubuntu family, SELinux for the RHEL family), and the current value is shown per machine
+by `labctl playground status <play-id>`. In the browser, the same switch lives in the play's **Manage Machines** dialog.
+
 ::remark-box
 ---
 kind: warning

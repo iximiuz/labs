@@ -13,6 +13,7 @@ kind: unit
       backend: firecracker
       kernel:
         source: "6.1"
+        lsm: apparmor
       users:
         - name: laborant
           default: true
@@ -37,10 +38,42 @@ kind: unit
 | `users` | list | required | At least one user; see below. |
 | `backend` | string | `firecracker` | `firecracker` or `cloud-hypervisor`; the latter enables [nested virtualization](/docs/playground-recipes/nested-virtualization) (paid feature). |
 | `kernel.source` | string | `6.1` | Kernel version to boot, e.g. `5.10`, `6.1`, `6.12`, `6.18`. |
+| `kernel.lsm` | string | - (off) | Linux Security Module to boot the machine with: `apparmor`, `selinux-permissive`, or `selinux-enforcing`; see below. |
 | `drives` | list | required | See below. |
 | `network.interfaces` | list | required | At least one interface; see [Networks](/docs/custom-playgrounds/manifest-reference#networks). |
 | `resources` | object | auto-computed | See below. |
 | `noSSH` | bool | `false` | Disables SSH access and hides the machine's terminal tab. |
+
+## Kernel LSM
+
+Playground VMs boot with no Linux Security Module enforcing anything by default. Setting `kernel.lsm` turns one on for the machine:
+
+| Value | Effect |
+|---|---|
+| `apparmor` | AppArmor is enabled and the profiles shipped by the image are loaded at boot. |
+| `selinux-permissive` | SELinux is enabled in permissive mode - denials are logged but not enforced. |
+| `selinux-enforcing` | SELinux is enabled in enforcing mode. |
+
+The LSM has to match the userspace of the machine's root drive image:
+
+- **AppArmor** - the Debian/Ubuntu-family images (`ubuntu-*`, `debian-*`, `kali-linux`, `docker`, `k3s`, `kubernetes`, and most other official images).
+- **SELinux** - the RHEL-family images: `almalinux`, `fedora`, `rockylinux`, `podman`, and `dagger-podman`.
+- **Neither** - `alpine`, `archlinux`, `nixos`, and `opensuse-tumbleweed` ship no LSM userspace, so `kernel.lsm` is rejected for them.
+
+For a [custom `oci://` image](/docs/custom-playgrounds/custom-rootfs), the platform can't tell the family in advance -
+the machine fails to start if the image lacks the requested LSM's userspace.
+
+`kernel.lsm` can be set without `kernel.source` - the machine then keeps its default kernel.
+On a running playground, the LSM of a single machine can be changed with a
+[reboot or restart](/docs/debugging-playgrounds/labctl-playground-machine#rebooting-stopping-and-restarting-a-single-machine).
+
+::remark-box
+---
+kind: info
+---
+The first boot with SELinux on a filesystem that isn't labeled yet (a custom image, or a persistent playground
+that was running with SELinux off) relabels it, which makes that boot noticeably longer and includes an extra automatic reboot.
+::
 
 ## Users
 
