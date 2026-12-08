@@ -12,9 +12,10 @@ kind: unit
 
 **Nested virtualization has been disabled since July 13, 2026.**
 
-The Cloud Hypervisor backend was turned off following the recently reported guest-to-host escape vulnerabilities in KVM -
+It was turned off following the recently reported guest-to-host escape vulnerabilities in KVM -
 first [Januscape](https://github.com/V4bel/Januscape), and later [Zapscape](https://github.com/V4bel/Zapscape).
-Until a fix is in place, playgrounds can only run on the Firecracker backend, so the recipe below is currently non-functional.
+Both VMM backends (Firecracker and Cloud Hypervisor) are available, but until a fix is in place,
+a playground that asks for nested virtualization won't start, so the recipe below is currently non-functional.
 ::
 
 ## Motivation
@@ -26,50 +27,45 @@ Kubernetes' [Agent Sandboxes](https://github.com/kubernetes-sigs/agent-sandbox),
 [Incus VMs](https://linuxcontainers.org/incus/), QEMU/KVM workloads,
 and other tools that need a hardware-virtualized guest.
 
-By default, iximiuz Labs playground VMs run on top of [Firecracker](https://firecracker-microvm.github.io/),
-which doesn't expose the host's CPU virtualization capabilities (Intel's VMX or AMD's SVM) to its microVMs.
+By default, iximiuz Labs playground VMs don't see the host's CPU virtualization capabilities (Intel's VMX or AMD's SVM).
 This keeps the attack surface small but also makes it impossible to spin up a "real" VM inside a playground.
 
-To unblock nested virtualization use cases, iximiuz Labs offers an alternative VMM backend: [Cloud Hypervisor](https://www.cloudhypervisor.org/).
-Cloud Hypervisor exposes VMX/SVM to the guest, at the cost of a slightly larger attack surface.
+To unblock nested virtualization use cases, a playground VM can ask for it explicitly with the `nestedVirt` setting.
+Such a VM gets VMX/SVM and a working `/dev/kvm`.
+The setting works with both VMM backends - [Firecracker](https://firecracker-microvm.github.io/) (the default)
+and [Cloud Hypervisor](https://www.cloudhypervisor.org/) - and with every kernel version.
 
-::image-box
----
-:src: __static__/nested-virt.png
-:alt: "Running VMs inside playground VMs via a Cloud Hypervisor backed with CPU virtualization support (VMX/SVM) and KVM."
----
+## Turning nested virtualization on
 
-Running VMs inside playground VMs via a Cloud Hypervisor backed with CPU virtualization support (VMX/SVM) and KVM.
-::
+There are three ways to opt into nested virtualization:
 
-## Switching a playground to Cloud Hypervisor
+**From the UI** - on the playground page, tick the **Nested Virtualization** setting of a VM before starting the playground.
 
-There are two ways to opt into the Cloud Hypervisor backend:
-
-**From the UI** - on the playground page, switch the **Backend** setting of a VM from "Firecracker" to "Cloud Hypervisor" before starting the playground.
-
-::image-box
----
-:src: __static__/playground-backend-switch-ui.png
-:alt: 'Switch the "Backend" setting of a VM from "Firecracker" to "Cloud Hypervisor" before starting the playground.'
----
-::
-
-**From the CLI** - pass the `--backend` flag to `labctl playground start`:
+**From the CLI** - pass the `--nested-virt` flag to `labctl playground start`
+(add `--backend cloud-hypervisor` to also switch the VMM):
 
 ```sh
-labctl playground start --backend cloud-hypervisor ubuntu-26-04
+labctl playground start --nested-virt ubuntu-26-04
+```
+
+**In a playground manifest** - set `nestedVirt: true` on the machine:
+
+```yaml
+playground:
+  machines:
+    - name: dev-01
+      nestedVirt: true
 ```
 
 ## Example: Kata Containers on Kubernetes
 
-Once the playground is up with Cloud Hypervisor as the backend, you can install [Kata Containers](https://katacontainers.io/) on top of the cluster
+Once the playground is up with nested virtualization on, you can install [Kata Containers](https://katacontainers.io/) on top of the cluster
 and use it to launch Pods inside lightweight QEMU VMs (with hardware-assisted CPU virtualization):
 
-1. Start a [Kubernetes Omni](/playgrounds/k8s-omni) playground with the Cloud Hypervisor backend:
+1. Start a [Kubernetes Omni](/playgrounds/k8s-omni) playground with nested virtualization on:
 
 ```sh
-PLAY_ID=$(labctl playground start k8s-omni --backend cloud-hypervisor)
+PLAY_ID=$(labctl playground start k8s-omni --nested-virt)
 ```
 
 2. SSH into the `dev-machine` VM:
@@ -117,13 +113,13 @@ The same setup also lets you experiment with the upcoming [Kubernetes Sandbox CR
 
 ## Example: Incus VMs
 
-The Cloud Hypervisor backend also unlocks Incus's VM mode (`incus launch --vm`),
-which previously couldn't run on Firecracker-backed playgrounds:
+Nested virtualization also unlocks Incus's VM mode (`incus launch --vm`),
+which can't run in a playground without it:
 
-1. Start an [Incus playground](/playgrounds/incus) using the Cloud Hypervisor backend:
+1. Start an [Incus playground](/playgrounds/incus) with nested virtualization on:
 
 ```sh
-PLAY_ID=$(labctl playground start incus --backend cloud-hypervisor)
+PLAY_ID=$(labctl playground start incus --nested-virt)
 ```
 
 2. SSH into the playground's VM:

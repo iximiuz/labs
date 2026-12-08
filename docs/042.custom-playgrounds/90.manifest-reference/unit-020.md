@@ -11,6 +11,7 @@ kind: unit
   machines:
     - name: dev-01
       backend: firecracker
+      nestedVirt: false
       kernel:
         source: "6.1"
         lsm: apparmor
@@ -36,7 +37,8 @@ kind: unit
 |---|---|---|---|
 | `name` | string | required | Hostname-like; also the machine's hostname and DNS name inside the playground. With any base other than `flexbox`, machine names must match the base's machines (subsets allowed, new names rejected). |
 | `users` | list | required | At least one user; see below. |
-| `backend` | string | `firecracker` | `firecracker` or `cloud-hypervisor`; the latter enables [nested virtualization](/docs/playground-recipes/nested-virtualization) (paid feature). |
+| `backend` | string | `firecracker` | The VMM to run the machine on: `firecracker` or `cloud-hypervisor` (paid feature). |
+| `nestedVirt` | bool | `false` | Lets the machine run VMs of its own (exposes `/dev/kvm` in the guest) on either backend; see [nested virtualization](/docs/playground-recipes/nested-virtualization). |
 | `kernel.source` | string | `6.1` | Kernel version to boot, e.g. `5.10`, `6.1`, `6.12`, `6.18`. |
 | `kernel.lsm` | string | - (off) | Linux Security Module to boot the machine with: `apparmor`, `selinux-permissive`, or `selinux-enforcing`; see below. |
 | `drives` | list | required | See below. |
