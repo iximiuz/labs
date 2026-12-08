@@ -49,14 +49,8 @@ The currently available kernel versions are:
 
 - **5.10**
 - **6.1**
-- **6.12** (experimental)
-- **6.18** (experimental)
+- **6.12**
+- **6.18**
 
-Next to the kernel version, you can pick a **Linux Security Module (LSM)** for each VM - by default, playground VMs boot with none:
-
-- **AppArmor** - for Debian/Ubuntu-based playgrounds
-- **SELinux** (permissive or enforcing) - for RHEL-family playgrounds (AlmaLinux, Fedora, Rocky Linux, Podman)
-
-The same choice is available from the command line (`labctl playground start <playground> --lsm apparmor`),
-and the LSM of a single VM can be switched later without restarting the whole playground -
-via the **Manage Machines** dialog of a running playground or with `labctl playground machine reboot <play-id> <machine> --lsm <lsm>`.
+Next to the kernel version, you can pick the [Linux Security Modules](/docs/playgrounds/kernel-security) each VM boots with -
+for example, to turn on AppArmor, SELinux, or the kernel lockdown.

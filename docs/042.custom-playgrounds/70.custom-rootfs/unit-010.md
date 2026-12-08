@@ -85,8 +85,8 @@ A rootfs image is not a regular application container image - it becomes the roo
 - **Init system:** the image must ship one - systemd for most distros (Alpine's OpenRC works too).
   - Images built `FROM` an official rootfs image inherit this for free
   - Images built from a plain distro base (e.g. `FROM ubuntu`) need systemd, sshd, and standard system files added.
-- **Security modules (optional):** to boot a machine with a [kernel LSM](/docs/custom-playgrounds/manifest-reference#kernel-lsm), the image must ship
-  that LSM's userspace - AppArmor's `/sbin/apparmor_parser` (the `apparmor` package), or SELinux's `/etc/selinux/config` with a policy and the relabeling tools
+- **Security modules (optional):** to boot a machine with [AppArmor or SELinux](/docs/playgrounds/kernel-security), the image must ship
+  that module's userspace - AppArmor's `/sbin/apparmor_parser` (the `apparmor` package), or SELinux's `/etc/selinux/config` with a policy and the relabeling tools
   (present in the RHEL-family images). Images built `FROM` an official rootfs image inherit it.
 - **Users:** any user referenced in the manifest's `users` list must already exist in the image (`root` always does; official images also ship `laborant`).
 

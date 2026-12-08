@@ -74,11 +74,10 @@ playground:
     resources:
       cpuCount: 1
       ramSize: "1Gi"
-    # Boot the machine with a Linux Security Module (off by default):
-    # apparmor (Debian/Ubuntu-based images), or selinux-permissive /
-    # selinux-enforcing (RHEL-family images: almalinux, fedora, rockylinux, podman).
+    # Boot the machine with other Linux Security Modules (AppArmor, SELinux, etc.) -
+    # see https://labs.iximiuz.com/docs/playgrounds/kernel-security
     # kernel:
-    #   lsm: apparmor
+    #   lsm: landlock,lockdown,yama,integrity,apparmor
     # users: ...
     # noSSH: ...
 
@@ -1336,11 +1335,10 @@ playground:
     resources:
       cpuCount: 1
       ramSize: "1Gi"
-    # Boot the machine with a Linux Security Module (off by default):
-    # apparmor (Debian/Ubuntu-based images), or selinux-permissive /
-    # selinux-enforcing (RHEL-family images: almalinux, fedora, rockylinux, podman).
+    # Boot the machine with other Linux Security Modules (AppArmor, SELinux, etc.) -
+    # see https://labs.iximiuz.com/docs/playgrounds/kernel-security
     # kernel:
-    #   lsm: apparmor
+    #   lsm: landlock,lockdown,yama,integrity,apparmor
     # users: ...
     # noSSH: ...
 
