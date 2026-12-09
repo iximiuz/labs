@@ -6,7 +6,7 @@ kind: unit
 ---
 
 ::highlight
-**iximiuz Labs** (a.k.a. ServerLabs.io) is a learning-by-doing platform for mastering server-side skills -
+**iximiuz Labs** (a.k.a. ixlabs.dev) is a learning-by-doing platform for mastering server-side skills -
 Linux, networking, containers, Kubernetes, and everything in between.
 ::
 
