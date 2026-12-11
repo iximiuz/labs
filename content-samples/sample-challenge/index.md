@@ -130,6 +130,12 @@ tasks:
         echo "Container IP is not correct"
         exit 1
       fi
+
+# Play variables (see the "Play Variables" section of the sample tutorial).
+# A variable that refers to a task's status resolves to "completed" once
+# the task is solved, so it can gate a part of the content, such as a hint.
+vars:
+  PID_FOUND: x(.tasks.verify_container_pid.status)
 ---
 
 This sample material serves as a guide on how to author **challenges** on iximiuz Labs.
@@ -165,6 +171,36 @@ The main difference between a tutorial and a challenge is semantic:
 Similar to tutorials, challenges can be started and completed by authenticated users.
 However, the completion of a challenge is checked automatically in the background,
 so the user doesn't need to mark the challenge as completed manually when all tasks are accomplished.
+
+
+## Can a Hint Wait Until a Task Is Solved?
+
+Yes. Hint boxes are visible from the start, but some hints only make sense after an earlier step, or they would give away its answer.
+Such a hint can stay hidden until the task of that step is completed:
+
+1. Declare a play variable in the Front Matter that refers to the task's status, for example `PID_FOUND: x(.tasks.verify_container_pid.status)`.
+   The variable resolves to `completed` once the task is solved.
+2. Wrap the hint box in a `conditional` component for that variable.
+   Put the hint box in the `#completed` section, and give it one more colon than the `conditional` component.
+
+```markdown
+::conditional{var=PID_FOUND}
+Hint 7 appears here when you have found the container's PID.
+
+#completed
+:::hint-box
+---
+:summary: Hint 7
+---
+
+<hint text goes here>
+:::
+::
+```
+
+Hint 7 of this challenge works this way.
+The hidden hint is still sent to the browser with the rest of the page, so the gating only changes what the learner sees.
+The [Play Variables](/tutorials/sample-tutorial#play-variables) and [Conditional Content](/tutorials/sample-tutorial#conditional-content) sections of the tutorial authoring guide explain both features in detail.
 
 
 ## Example Challenge
@@ -316,9 +352,23 @@ There are many ways to find the container IP address.
 If you're a Linux guru, you can try your luck with `ip netns` and `ip addr`.
 ::
 
-::hint-box
+::conditional{var=PID_FOUND}
+Hint 7 appears here when you have found the container's PID.
+
+#completed
+:::hint-box
 ---
 :summary: Hint 7
+---
+
+The container's main process, whose PID you found above, runs in the container's network namespace.
+The `nsenter` command can run another command, such as `ip addr`, in the namespaces of a given process.
+:::
+::
+
+::hint-box
+---
+:summary: Hint 8
 ---
 
 Don't feel comfortable messing with Linux network namespaces?

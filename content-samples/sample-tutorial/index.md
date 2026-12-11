@@ -1977,6 +1977,38 @@ Well done - here is the next part of the story. The content of this section is d
 together with the rest of the tutorial, so the gating is a UX device rather than a security boundary.
 ::
 
+A section can also hold other components, such as a hint box.
+Give the nested component one more colon than the `conditional` component (`:::hint-box` inside `::conditional`).
+This way, a hint can wait until an earlier task is solved, for example when it is about the next step or would give away the earlier task's answer:
+
+```markdown
+::conditional{var=CONTAINER_CHECK}
+A hint for the next step appears here when the container is running.
+
+#completed
+:::hint-box
+---
+:summary: "Hint: Stopping the container"
+---
+
+A running container stops with `docker stop` and the container's name or ID.
+:::
+::
+```
+
+::conditional{var=CONTAINER_CHECK}
+A hint for the next step appears here when the container is running.
+
+#completed
+:::hint-box
+---
+:summary: "Hint: Stopping the container"
+---
+
+A running container stops with `docker stop` and the container's name or ID.
+:::
+::
+
 ### Dynamic Hints and Failure Conditions
 
 Sometimes, you may want to provide a hint to the user that depends on their actions in the playground.
