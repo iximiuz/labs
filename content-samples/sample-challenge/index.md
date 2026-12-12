@@ -130,6 +130,12 @@ tasks:
         echo "Container IP is not correct"
         exit 1
       fi
+
+# Play variables: values resolved inside the playground and available to the content.
+vars:
+  # The status of a task - resolves to "completed" once the task is solved,
+  # which makes it handy for unlocking hints (see the gated "Hint 7" below).
+  PID_FOUND: x(.tasks.verify_container_pid.status)
 ---
 
 This sample material serves as a guide on how to author **challenges** on iximiuz Labs.
@@ -165,6 +171,26 @@ The main difference between a tutorial and a challenge is semantic:
 Similar to tutorials, challenges can be started and completed by authenticated users.
 However, the completion of a challenge is checked automatically in the background,
 so the user doesn't need to mark the challenge as completed manually when all tasks are accomplished.
+
+
+## Can a Hint Wait Until a Task Is Solved?
+
+Yes. Declare a [play variable](/tutorials/sample-tutorial) referring to the task's status in the Front Matter,
+and name it in the hint's `condition` attribute - the hint stays hidden until the task is solved:
+
+```markdown
+::hint-box
+---
+:summary: Hint 7
+condition: vars.PID_FOUND
+---
+
+You already know the PID of the container's main process...
+::
+```
+
+The same attribute works for the `simple-task` and `user-input-task` components.
+Hidden elements are still delivered to the browser, so it's a UX device rather than a security boundary.
 
 
 ## Example Challenge
@@ -319,6 +345,16 @@ If you're a Linux guru, you can try your luck with `ip netns` and `ip addr`.
 ::hint-box
 ---
 :summary: Hint 7
+condition: vars.PID_FOUND
+---
+
+You already know the PID of the container's main process - its network namespace is where the IP address lives:
+`sudo nsenter -t <PID> -n ip addr`.
+::
+
+::hint-box
+---
+:summary: Hint 8
 ---
 
 Don't feel comfortable messing with Linux network namespaces?

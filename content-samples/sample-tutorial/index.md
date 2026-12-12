@@ -74,9 +74,11 @@ playground:
     resources:
       cpuCount: 1
       ramSize: "1Gi"
-    # Boot the machine with other Linux Security Modules (AppArmor, SELinux, etc.) -
+    # Boot the machine with another kernel version (5.10, 6.1, 6.12, or 6.18)
+    # and/or other Linux Security Modules (AppArmor, SELinux, etc.) -
     # see https://labs.iximiuz.com/docs/playgrounds/kernel-security
     # kernel:
+    #   source: "6.12"
     #   lsm: landlock,lockdown,yama,integrity,apparmor
     # users: ...
     # noSSH: ...
@@ -1335,9 +1337,11 @@ playground:
     resources:
       cpuCount: 1
       ramSize: "1Gi"
-    # Boot the machine with other Linux Security Modules (AppArmor, SELinux, etc.) -
+    # Boot the machine with another kernel version (5.10, 6.1, 6.12, or 6.18)
+    # and/or other Linux Security Modules (AppArmor, SELinux, etc.) -
     # see https://labs.iximiuz.com/docs/playgrounds/kernel-security
     # kernel:
+    #   source: "6.12"
     #   lsm: landlock,lockdown,yama,integrity,apparmor
     # users: ...
     # noSSH: ...
@@ -1975,6 +1979,31 @@ Complete the "container is running" task above to unlock this section.
 #completed
 Well done - here is the next part of the story. The content of this section is delivered to the browser
 together with the rest of the tutorial, so the gating is a UX device rather than a security boundary.
+::
+
+Hints and tasks don't need the `conditional` wrapper: the `hint-box`, `simple-task`, and `user-input-task` components
+accept a `condition` attribute and stay hidden until the condition is met.
+The `vars.NAME` condition is met once the variable is resolved and its value isn't empty
+(any non-empty value counts, `0` and `false` included):
+
+```markdown
+::hint-box
+---
+:summary: A hint that waits for the "container is running" task
+condition: vars.CONTAINER_CHECK
+---
+
+Now that the container is running, `docker stop` is all you need.
+::
+```
+
+::hint-box
+---
+:summary: A hint that waits for the "container is running" task
+condition: vars.CONTAINER_CHECK
+---
+
+Now that the container is running, `docker stop` is all you need.
 ::
 
 ### Dynamic Hints and Failure Conditions
