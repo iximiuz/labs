@@ -26,7 +26,7 @@ flatcar-4757         Flatcar Container Linux 4757.2.4 (stable)  system-image
 ...
 ```
 
-**2. Create the VM.** The command prints the ID of the new VM (with `-q`, nothing but the ID):
+**2. Create the VM.** The command prints the ID of the new VM (with `-q`, it prints only the ID):
 
 ```sh
 VM=$(labctl vm create debian-13 --title "My Debian box" \
@@ -34,13 +34,13 @@ VM=$(labctl vm create debian-13 --title "My Debian box" \
 ```
 
 **3. Start it.** A running bare VM is a playground run with a single machine called `vm-01` in it.
-`labctl vm start` prints the ID of this run, and that's what the playground-level commands (`console`, `ssh`, `port-forward`) expect:
+The `labctl vm start` command prints the ID of this run, and the playground-level commands (`console`, `ssh`, `port-forward`) expect this ID:
 
 ```sh
 PLAY=$(labctl vm start $VM -q)
 ```
 
-**4. Start the installer.** This is the CLI twin of the **Start installer** button -
+**4. Start the installer.** This command does the same as the **Start installer** button:
 it types the image's boot commands at the boot loader's command line, so that the installer shows up on the serial console:
 
 ```sh
@@ -66,7 +66,7 @@ echo 'ssh-ed25519 AAAA... you@laptop' >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
-**7. SSH into the VM** - no public IP needed, `labctl` tunnels the connection:
+**7. SSH into the VM.** No public IP is needed because `labctl` tunnels the connection:
 
 ```sh
 labctl ssh $PLAY -u root -i ~/.ssh/id_ed25519
@@ -98,14 +98,14 @@ labctl vm delete $VM
 ---
 kind: info
 ---
-💡 The run ID changes with every start of the VM, while the VM ID stays the same.
+The run ID changes with every start of the VM, while the VM ID stays the same.
 Use the VM ID with `labctl vm ...` commands, and the run ID with everything else.
 ::
 
 ## Unattended installations
 
-Steps 4-6 can be squeezed into a single command if the installer supports answer files:
-`start-installer` takes extra kernel arguments, which is all it takes to point the installer at a preseed, Kickstart, or autoinstall config served over HTTP:
+Steps 4-6 can be replaced with a single command if the installer supports answer files.
+The `start-installer` command takes extra kernel arguments, and they can point the installer at a preseed, Kickstart, or autoinstall config served over HTTP:
 
 ```sh
 # Debian
@@ -117,7 +117,7 @@ labctl playground machine start-installer $PLAY vm-01 \
   --kernel-args "inst.ks=http://<host>/ks.cfg"
 ```
 
-Put the SSH key and the `console=ttyS0` kernel argument for the installed system into the answer file, and the VM comes up ready for `labctl ssh` with no manual steps at all.
+Put the SSH key and the `console=ttyS0` kernel argument for the installed system into the answer file, and the VM comes up ready for `labctl ssh` without any manual steps.
 The arguments are typed as they are at the boot loader's command line, so the boot loader's quoting rules apply. The BSD images don't support extra arguments.
 
 ## Command cheat sheet
@@ -142,6 +142,6 @@ labctl playground machine ssh-key <run-id> vm-01
 ---
 kind: info
 ---
-💡 AI agents can drive bare VMs, too: the [Labs MCP](/docs/labs-mcp/what-is-labs-mcp) server has tools to create and start VMs, start installers,
-and read from and type at the serial console - enough for an agent to install an OS on its own.
+AI agents can drive bare VMs, too: the [Labs MCP](/docs/labs-mcp/what-is-labs-mcp) server has tools to create and start VMs, start installers,
+and read from and type at the serial console. This is enough for an agent to install an OS on its own.
 ::

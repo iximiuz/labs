@@ -5,7 +5,7 @@ name: ubuntu
 kind: unit
 ---
 
-The classic server distros all follow the same pattern: start the installer from the boot menu, answer its questions in the Console tab, reboot into the installed system.
+The classic server distros all follow the same pattern: start the installer from the boot menu, answer its questions in the Console tab, and reboot into the installed system.
 The [Getting Started](/docs/bare-vms/getting-started) video shows the complete Ubuntu Server installation, and the notes below cover what's different from distro to distro.
 
 ## Ubuntu Server
@@ -42,7 +42,7 @@ These are network installers, so the packages are downloaded during the installa
 ---
 kind: info
 ---
-💡 Preparing for RHCSA? Rocky Linux and AlmaLinux are RHEL-compatible distros, so everything you practice on them - from Kickstart to resetting the root password from the GRUB menu - applies to the exam.
+Rocky Linux and AlmaLinux are RHEL-compatible distros, so everything you practice on them (Kickstart, resetting the root password from the GRUB menu, and so on) applies to the RHCSA exam.
 ::
 
 ## Alpine, Arch, and openSUSE
@@ -55,7 +55,7 @@ kind: info
 ---
 kind: warning
 ---
-⚠️ If the freshly installed system boots but prints nothing in the console, its boot loader wasn't configured for the serial line.
+If the freshly installed system boots but prints nothing in the console, its boot loader wasn't configured for the serial line.
 Reboot the VM, press `e` at the GRUB menu, add `console=ttyS0` to the kernel command line, and then make the change permanent in `/etc/default/grub`.
 Most installers started with `console=ttyS0` carry the setting over to the installed system on their own.
 ::

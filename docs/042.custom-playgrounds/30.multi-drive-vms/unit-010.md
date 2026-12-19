@@ -85,7 +85,7 @@ vdd
 - A machine can have up to 24 drives.
 
 ::remark-box
-💡 Drives are ephemeral by default - they live and die with the playground instance. To carry data across sessions, use [persistent playgrounds](/docs/playgrounds/persistent-playgrounds), which snapshot all drives on stop and restore them on the next start.
+Drives are ephemeral by default - they live and die with the playground instance. To carry data across sessions, use [persistent playgrounds](/docs/playgrounds/persistent-playgrounds), which snapshot all drives on stop and restore them on the next start.
 ::
 
 The same drive configuration can also be assembled in the Playground Constructor UI - each machine's **Drives** section offers the identical source/mount/size/filesystem knobs.

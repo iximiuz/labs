@@ -5,8 +5,8 @@ name: with-managed-vms
 kind: unit
 ---
 
-A hand-installed machine is often more useful with some company: a client to connect from, a server to deploy to, a jump host, a monitoring box.
-Regular managed machines are perfect for these roles - they start in seconds and come with terminals, init tasks, and all the other playground features.
+A hand-installed machine is often more useful next to other machines: a client to connect from, a server to deploy to, a jump host, or a monitoring box.
+Regular managed machines fit these roles well - they start in seconds and come with terminals, init tasks, and all the other playground features.
 
 ## From the UI
 
@@ -15,7 +15,7 @@ Regular managed machines are perfect for these roles - they start in seconds and
 3. Pick where the VM goes:
    - **A new playground** - an empty one (just this VM, more machines can be added later), or one that starts with the machines of an existing base playground (e.g., `docker` or `k3s`).
    - **One of your playgrounds** - any of your custom playgrounds based on [flexbox](/playgrounds/flexbox).
-4. Give the machine a name (this is how it's called in the playground - the VM itself doesn't know about it) and confirm.
+4. Give the machine a name (this is what it's called in the playground - the VM itself doesn't know about it) and confirm.
 
 The playground's settings page opens next: add or tune the other machines, the networks, and the tabs there, and start the playground as usual.
 
@@ -23,7 +23,7 @@ The playground's settings page opens next: add or tune the other machines, the n
 ---
 kind: info
 ---
-💡 The total resources of a playground are limited (10 vCPUs, 16 GiB of RAM), so when a VM joins the machines of a base playground, the largest of them are scaled down a little to make room for it.
+The total resources of a playground are limited (10 vCPUs, 16 GiB of RAM), so when a VM joins the machines of a base playground, the largest of them are scaled down a little to make room for it.
 ::
 
 ## From a manifest
@@ -76,9 +76,9 @@ labctl playground create db-lab --base flexbox -f manifest.yaml
 Things to note:
 
 - The base has to be `flexbox` - the only base playground that allows arbitrary machines.
-- The `serial-console` tab kind is specific to bare machines; `terminal` tabs for a bare machine work once the SSH access is set up in the VM.
+- The `serial-console` tab kind is specific to bare machines. The `terminal` tabs for a bare machine work once SSH access is set up in the VM.
 - The access control has to stay owner-only.
-- A `labctl playground manifest` dump of such a playground also shows the VM's `kind: bare`, drives, and resources - for reference only: they are changed on the VM, not in the playground.
+- A `labctl playground manifest` dump of such a playground also shows the VM's `kind: bare`, drives, and resources. They are there for reference only and can be changed only on the VM.
 
 ## Networking
 

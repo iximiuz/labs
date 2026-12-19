@@ -12,13 +12,13 @@ What can be done:
 
 - **Add blank disks** - to practice partitioning, LVM, software RAID, or filesystems. New disks need to be set up from inside the VM.
 - **Attach or detach boot images** - detach the installer when it's no longer needed, or attach another one to [rescue or reinstall](/docs/bare-vms/managing-bare-vms#reboot-into-installer) the system.
-- **Pick another system disk** - any disk can be made the system disk; the previous one becomes a regular disk and keeps its data.
+- **Pick another system disk** - any disk can be made the system disk. The previous one becomes a regular disk and keeps its data.
 - **Reorder the drives** - mind that the order defines the device names in the VM (`vda`, `vdb`, ...) and the order the firmware tries the boot images in.
-- **Remove disks** - with all the data on them.
+- **Remove disks** - removing a disk deletes all the data on it.
 
 In the CLI, the `--drives` flag lists **all** the drives of the VM in the desired order, the system disk first. Each drive is one of:
 
-- `N` - the VM's existing drive number `N`, as it is (`0` is the system disk; see `labctl vm list -o json`)
+- `N` - the VM's existing drive number `N`, as it is (`0` is the system disk, see `labctl vm list -o json`)
 - `disk:SIZE` - a new blank disk
 - `image:NAME` - a boot image
 
@@ -37,7 +37,7 @@ labctl vm update <vm-id> --drives 1,0
 ---
 kind: warning
 ---
-⚠️ A drive left out of the `--drives` list is removed. For a disk, this means losing everything on it.
+A drive left out of the `--drives` list is removed. For a disk, this means losing everything on it.
 ::
 
 A single disk can be up to 100 GiB, and so can all the disks of a VM together. The CPU and memory of a VM are set when it's created.

@@ -81,5 +81,5 @@ A few practical notes:
 - **Resources add up.** A playground can have up to 5 machines, 10 vCPUs, and 16 GiB of RAM in total, so size the VMs accordingly when you create them.
 - **Console and SSH commands need the machine name** when there is more than one bare VM: `labctl console <run-id> --machine node-02`, `labctl ssh <run-id> --machine node-02 -u root -i ~/.ssh/id_ed25519`.
 - **Clones share the original's SSH key**, so terminal tabs work for all the nodes without another round of key authorization.
-- **Mix freely.** A [managed machine](/docs/bare-vms/bare-vms-in-playgrounds#with-managed-vms) next to the bare nodes makes a convenient admin workstation - with `kubectl`, Ansible, or `talosctl` on it and a terminal that works from the first second.
-- **All or nothing.** While the playground is running, none of its VMs can be started on their own, and stopping the run stops (and saves) them all.
+- **Managed machines can be added, too.** A [managed machine](/docs/bare-vms/bare-vms-in-playgrounds#with-managed-vms) next to the bare nodes makes a convenient admin workstation - with `kubectl`, Ansible, or `talosctl` on it and a terminal that works right away.
+- **The VMs start and stop together.** While the playground is running, none of its VMs can be started on their own, and stopping the run stops (and saves) them all.

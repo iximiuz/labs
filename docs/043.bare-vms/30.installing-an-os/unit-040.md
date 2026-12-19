@@ -63,7 +63,7 @@ steps:
 ---
 kind: warning
 ---
-⚠️ Don't skip step 4. Without the first setting, the installed kernel finds neither the disk nor the network card of the VM.
+Don't skip step 4. Without the first setting, the installed kernel finds neither the disk nor the network card of the VM.
 Without the second one, FreeBSD doesn't notice the power button - the **Stop** and **Reboot** buttons then turn into a power cut after the grace period.
 ::
 

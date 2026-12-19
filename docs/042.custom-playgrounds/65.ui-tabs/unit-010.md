@@ -82,7 +82,7 @@ A few extra knobs for less common backends:
 - `pathRewrite` - prepend/replace the URL path if the app isn't served from `/`.
 
 ::remark-box
-💡 If the application takes a while to start (e.g., it's launched by an [init task](/docs/custom-playgrounds/init-tasks)), the tab may initially render an error page - a reload once the service is up fixes it.
+If the application takes a while to start (e.g., it's launched by an [init task](/docs/custom-playgrounds/init-tasks)), the tab may initially render an error page - a reload once the service is up fixes it.
 ::
 
 ## Opening tabs in a new browser tab

@@ -11,7 +11,7 @@ The life of a bare VM always follows the same steps:
 2. **Install** the OS through the serial console.
 3. **Set up SSH access** to get regular web terminals and `labctl ssh`.
 4. **Use** the machine like any other server.
-5. **Stop** it when you're done, and **start** it again later - with its disks exactly as you left them.
+5. **Stop** it when you're done, and **start** it again later - with its disks as you left them.
 
 Here is the whole flow in three and a half minutes, with Ubuntu Server as an example:
 
@@ -98,5 +98,5 @@ from there (or from the VM's own page), a VM can be started again, cloned, recon
 kind: warning
 ---
 Mind the difference between the two options of the power button: **Stop** keeps what's on the VM's disks for later, while **Destroy** permanently deletes the VM, with everything on its disks.
-On the free tier, there is nothing to keep: stopping the VM is the end of it.
+On the free tier, the disks are not kept, so stopping the VM deletes it as well.
 ::

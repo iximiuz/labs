@@ -11,7 +11,7 @@ role - `student:<training-name>` - that you can use to gate access to your tutor
 and playgrounds. This page explains how to make materials available **only to your students**.
 
 ::remark-box
-💡 This page assumes you're already familiar with the general
+This page assumes you're already familiar with the general
 [content access control model](/docs/content-authoring/access-control) (the access dimensions and roles).
 If not, start there and come back - the training workflow builds directly on top of it.
 ::
@@ -49,7 +49,7 @@ The lifecycle is straightforward:
 kind: warning
 ---
 
-⚠️ The `student:<training-name>` role is only active while the training itself is active.
+The `student:<training-name>` role is only active while the training itself is active.
 If you've configured a start and/or end date, students gain access when the training **starts** and
 lose it when it **ends** (unless you've explicitly allowed access after the end date).
 ::
@@ -77,7 +77,7 @@ With this configuration:
 Repeat this for every tutorial, challenge, course, skill path, and playground that should be part of the training.
 
 ::remark-box
-💡 Remember that a content's **playground** has its own access control. If you reserve a tutorial for
+Remember that a content's **playground** has its own access control. If you reserve a tutorial for
 `student:<training-name>`, make sure its playground grants `canStart` to the same role - otherwise students
 will be able to read the tutorial but not start it. See the
 [note on playgrounds](/docs/content-authoring/access-control#the-access-dimensions) in the content access guide.

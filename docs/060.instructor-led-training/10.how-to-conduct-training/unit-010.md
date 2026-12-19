@@ -11,7 +11,7 @@ an entity you create from the [instructor's dashboard](/instructor/dashboard) th
 a single URL to enroll through, and gives you a roster with per-student progress tracking.
 
 ::remark-box
-💡 To create trainings, upgrade your account to the [Tinkerer tier](/pricing/tinkerer)
+To create trainings, upgrade your account to the [Tinkerer tier](/pricing/tinkerer)
 (the historical Premium plan works, too) and head to the [instructor's dashboard](/instructor/dashboard).
 ::
 
@@ -118,7 +118,7 @@ However, the set of access dimensions is training-specific:
 kind: warning
 ---
 
-⚠️ **Keep `canRead` and `canEnroll` set to `anyone`.** The whole point of the front page is that
+**Keep `canRead` and `canEnroll` set to `anyone`.** The whole point of the front page is that
 anyone with the link can open it and enroll - if you lock these dimensions down, your students
 won't be able to join the training.
 ::
@@ -211,7 +211,7 @@ while each material's own `canRead`/`canStart` decide who can actually _use_ it.
 kind: warning
 ---
 
-⚠️ Remember that a content's **playground** has its own access control, too. If you reserve a tutorial
+Remember that a content's **playground** has its own access control, too. If you reserve a tutorial
 for `student:<training-name>` but forget to grant the same role in the playground's `canStart`,
 students will be able to read the tutorial but not start it.
 ::

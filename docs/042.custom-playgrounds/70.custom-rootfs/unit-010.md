@@ -94,7 +94,7 @@ If a machine built from your image doesn't come up, its serial console output (k
 it's available in the **Boot Logs** tab of the [Play Debug Console](/docs/debugging-playgrounds/debugging-toolbox) and via `labctl playground machine console <play-id> <machine>`.
 
 ::remark-box
-💡 If building an image feels like too much, there is a "click-ops" alternative: start an off-the-shelf playground, install everything interactively, then **stop** the running instance, and [save it as a custom playground](/docs/playgrounds/persistent-playgrounds#saving-as-custom).
+If building an image feels like too much, there is a "click-ops" alternative: start an off-the-shelf playground, install everything interactively, then **stop** the running instance, and [save it as a custom playground](/docs/playgrounds/persistent-playgrounds#saving-as-custom).
 ::
 
 ## Additional Resources

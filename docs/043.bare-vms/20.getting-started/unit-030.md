@@ -45,7 +45,7 @@ See [How to SSH into Playgrounds](/docs/playgrounds/how-to-ssh) for more details
 ---
 kind: info
 ---
-💡 Logging in as root with a key works with OpenSSH's default `PermitRootLogin prohibit-password` setting, so there is usually nothing to change in `sshd_config`.
+Logging in as root with a key works with OpenSSH's default `PermitRootLogin prohibit-password` setting, so there is usually nothing to change in `sshd_config`.
 ::
 
 ## Ports
@@ -60,4 +60,3 @@ Services running in a bare VM can be reached the same way as in any other playgr
 
 Since no platform agent runs inside a bare VM, the features that rely on it are not available:
 init tasks and startup files, the IDE and Explorer tabs, and streaming the system journal to the Play Debug Console.
-The serial console and - once you set it up - SSH cover everything else.

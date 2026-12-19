@@ -177,7 +177,7 @@ While the playground is starting, a loading screen shows the progress of the ini
 :kind: warning
 ---
 
-⚠️ Unlike `create`, the `update` command expects a **complete** manifest - networks, tabs, categories, and access control included.
+Unlike `create`, the `update` command expects a **complete** manifest - networks, tabs, categories, and access control included.
 It's usually a good idea to start from a fresh `labctl playground manifest` dump and edit it, rather than writing an update manifest from scratch.
 ::
 

@@ -34,9 +34,9 @@ labctl vm delete <vm-id>
 
 Good to know:
 
-- A running VM has to be stopped first. `labctl vm delete --force` skips this step (and the confirmation), destroying a VM that is running on its own as it is.
+- A running VM has to be stopped first. The `--force` flag of `labctl vm delete` skips this step (and the confirmation) for a VM that is running on its own.
 - A VM that came with a playground of its own (e.g., [Talos Linux](/docs/bare-vms/installing-an-os#talos)) is deleted together with that playground.
-- A VM that you made a machine of other playgrounds can't be deleted until it's removed from them.
+- A VM that is used as a machine in other playgrounds can't be deleted until it's removed from them.
 
 ## Limits
 

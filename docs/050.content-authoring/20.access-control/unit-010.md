@@ -13,7 +13,7 @@ Every piece of content you author - a [Tutorial](/docs/learning-materials/tutori
 is governed by the same access control model. However, the particular actions on content vary from one type to another.
 
 ::remark-box
-💡 This page focuses on individual content access. If you want to gate materials behind a
+This page focuses on individual content access. If you want to gate materials behind a
 **training** (so that only your enrolled students can use them), see the dedicated guide on
 [access control for instructor-led training](/docs/instructor-led-training/training-access-control).
 ::
@@ -42,7 +42,7 @@ but reserve the solution for a narrower audience (`canReadSolution: [...]`).
 kind: warning
 ---
 
-⚠️ **A content's playground is subject to its own access control.**
+**A content's playground is subject to its own access control.**
 Make sure the playground you attach is at least as permissive as the content itself -
 otherwise users who can _read_ the content won't be able to _start_ it.
 ::
@@ -193,6 +193,6 @@ anyone, including anonymous users and crawlers.
 kind: error
 ---
 
-⚠️ Do not put sensitive or student-only files in `__static__`. Keep private materials out of that folder.
+Do not put sensitive or student-only files in `__static__`. Keep private materials out of that folder.
 See [_WARNING - UNPROTECTED ASSETS_](/tutorials/sample-tutorial#content-folder-structure) in the Sample Tutorial for details.
 ::

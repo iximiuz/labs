@@ -31,7 +31,7 @@ The `labctl expose port` command generates a unique URL that can be used to acce
 :kind: warning
 ---
 
-⚠️&nbsp;&nbsp;**Only applications listening on the machine's main network interface (usually `eth1` with an IP address in the `172.16.0.0/24` subnet) or all interfaces (`0.0.0.0`) can be exposed.**
+**Only applications listening on the machine's main network interface (usually `eth1` with an IP address in the `172.16.0.0/24` subnet) or all interfaces (`0.0.0.0`) can be exposed.**
 ::
 
 Applications listening on the VM's localhost or internal interfaces (e.g., created by a Kubernetes networking plugin) cannot be exposed directly. As a workaround, you can forward such ports from a local to the main interface using `socat` or a similar tool and then expose the forwarded port instead.

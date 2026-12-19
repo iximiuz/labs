@@ -5,7 +5,7 @@ name: netboot
 kind: unit
 ---
 
-The OS you're after is not in the image catalog? Chances are, it can still be installed.
+An OS that is not in the image catalog can often still be installed.
 The **netboot.xyz** image (the **Network boot** family) boots the installers and live systems of dozens of distros straight off the network.
 
 The video below installs [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) this way,
@@ -55,7 +55,7 @@ The steps:
 ---
 kind: warning
 ---
-⚠️ Not every netboot.xyz entry works on a serial-only machine. Some installers don't pass the extra kernel parameters on (their console stays silent),
+Not every netboot.xyz entry works on a serial-only machine. Some installers don't pass the extra kernel parameters on (their console stays silent),
 and some live systems are too large to fit in the VM's memory. If the console prints nothing for a few minutes, **Reset** the VM and try another entry or version.
 ::
 

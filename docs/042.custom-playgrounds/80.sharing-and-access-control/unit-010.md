@@ -33,7 +33,7 @@ playground:
 - `categories` places the playground in the catalog (e.g. `linux`, `containers`, `kubernetes`).
 
 ::remark-box
-💡 The **cover image** can only be uploaded through the web UI - open your playground's page, add `/settings` to the URL, and use the visual editor. The same settings page also offers a rich editor for the markdown body.
+The **cover image** can only be uploaded through the web UI - open your playground's page, add `/settings` to the URL, and use the visual editor. The same settings page also offers a rich editor for the markdown body.
 ::
 
 ## Access control
@@ -69,7 +69,7 @@ while playgrounds cloned without a manifest inherit the access settings of their
 | Public portfolio piece | `anyone` | `anyone` | `anyone` |
 
 ::remark-box
-💡 Like the cover image, the point-and-click access control (RBAC) editor lives in the web UI on the playground's `/settings` page - handy for granting access to individual users without hand-editing principal strings.
+Like the cover image, the point-and-click access control (RBAC) editor lives in the web UI on the playground's `/settings` page - handy for granting access to individual users without hand-editing principal strings.
 ::
 
 ## Sharing

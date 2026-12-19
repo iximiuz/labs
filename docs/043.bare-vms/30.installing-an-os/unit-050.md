@@ -89,13 +89,13 @@ On the first boot from the disk, Ignition applies the config: the hostname is se
 ---
 kind: warning
 ---
-⚠️ The Ignition config is the only way to set a password or an SSH key for the installed system - without either, there is no way to log in.
+The Ignition config is the only way to set a password or an SSH key for the installed system - without either, there is no way to log in.
 To get terminal tabs in the browser, also add [the VM's own key](/docs/bare-vms/getting-started#access) to `ssh_authorized_keys`.
 ::
 
 ## Flatcar Container Linux
 
-Flatcar comes as a **system image**: there is nothing to install, the VM boots a ready system from its disk. The system is up, but with no password or SSH key to log in with:
+Flatcar comes as a **system image**: there is nothing to install, and the VM boots a ready system from its disk. The system has no password or SSH key to log in with, so there are two ways in:
 
 - Click **Log in** in the guide (it takes a reboot - the boot menu is there for a second only) to get a shell of the `core` user on the console, then set a password (`sudo passwd core`) or add an SSH key.
 - Or provision the machine with Ignition: press `e` at the boot menu and add `ignition.config.url=<URL> flatcar.first_boot=1` to the kernel command line.

@@ -68,7 +68,7 @@ talosctl gen config demo https://172.16.0.2:6443 \
 ---
 kind: info
 ---
-💡 The long ID is an [Image Factory](https://factory.talos.dev/) schematic with a single customization - `console=ttyS0` among the extra kernel arguments.
+The long ID is an [Image Factory](https://factory.talos.dev/) schematic with a single customization - `console=ttyS0` among the extra kernel arguments.
 The boot image of the VM is built from the same schematic. Keep the version tag in sync with the version of your `talosctl`.
 ::
 
@@ -89,7 +89,7 @@ talosctl bootstrap
 talosctl health
 ```
 
-**7. Fetch the kubeconfig** and take the cluster for a spin:
+**7. Fetch the kubeconfig** and try the cluster:
 
 ```sh
 talosctl kubeconfig
@@ -98,12 +98,12 @@ arkade get kubectl && sudo mv ~/.arkade/bin/kubectl /usr/local/bin/
 kubectl get nodes
 ```
 
-`talosctl dashboard` gives a live overview of the node right in the helper's terminal.
+The `talosctl dashboard` command shows a live overview of the node in the helper's terminal.
 
 ::remark-box
 ---
 kind: warning
 ---
-⚠️ The VM and its helper playground belong together: `labctl vm stop` stops the whole playground run (keeping the disks of both machines),
+The VM and its helper playground belong together: `labctl vm stop` stops the whole playground run (keeping the disks of both machines),
 and deleting the VM deletes the playground, too.
 ::

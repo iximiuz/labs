@@ -135,5 +135,5 @@ of the `k3s` base while keeping the dev machine interactive:
 `noSSH: true` disables interactive access to a machine and hides its terminal tab in the web UI - also handy on `flexbox` for verifier or "pre-provisioned remote server" machines that are part of the setup but not of the user experience.
 
 ::remark-box
-💡 Several official bases are already multi-VM - `k3s` (a dev machine + a 3-node cluster), `docker-swarm`, `mini-lan-ubuntu` - so check the [catalog](/playgrounds) before assembling a cluster from scratch.
+Several official bases are already multi-VM - `k3s` (a dev machine + a 3-node cluster), `docker-swarm`, `mini-lan-ubuntu` - so check the [catalog](/playgrounds) before assembling a cluster from scratch.
 ::
