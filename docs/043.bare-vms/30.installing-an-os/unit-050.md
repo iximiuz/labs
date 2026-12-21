@@ -85,6 +85,8 @@ sudo reboot
 
 On the first boot from the disk, Ignition applies the config: the hostname is set, the key is authorized, and the container is up and serving.
 
+The live system can also run the installer on its own, without a shell session - see [Fedora CoreOS: Ignition](/docs/bare-vms/unattended-installation#fedora-coreos) in the unattended installation lesson.
+
 ::remark-box
 ---
 kind: warning

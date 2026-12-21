@@ -26,7 +26,7 @@ Ubuntu doesn't set a root password, so log in as the user you've created, and [a
 2. Follow the text-mode installer. In the software selection step, keep **SSH server** ticked (and untick the desktop environment - there is no screen to show it on).
 3. Let the installer put GRUB on the disk and reboot.
 
-Debian is also the easiest one to install unattended - see the [preseed example](/docs/bare-vms/getting-started#cli) in the `labctl` walkthrough.
+Debian is also the easiest one to install unattended - see the [preseed example](/docs/bare-vms/unattended-installation#debian).
 
 ## Fedora, Rocky Linux, AlmaLinux, and CentOS Stream
 

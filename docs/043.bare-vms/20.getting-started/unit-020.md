@@ -120,6 +120,8 @@ labctl playground machine start-installer $PLAY vm-01 \
 Put the SSH key and the `console=ttyS0` kernel argument for the installed system into the answer file, and the VM comes up ready for `labctl ssh` without any manual steps.
 The arguments are typed as they are at the boot loader's command line, so the boot loader's quoting rules apply. The BSD images don't support extra arguments.
 
+See [Unattended OS Installation](/docs/bare-vms/unattended-installation) for the complete flow, with tested answer files for Debian, Ubuntu, Rocky Linux, and Fedora CoreOS.
+
 ## Command cheat sheet
 
 ```sh

@@ -38,7 +38,7 @@ with machine configs, Ignition files, or cloud-configs. A bare VM lets you go th
 ## Building a system from scratch
 
 With a blank disk and a live system to boot from, you can do an Arch-style manual install, assemble a custom distro, or test your own installer and provisioning scripts,
-including unattended installs with preseed, Kickstart, or autoinstall.
+including [unattended installs](/docs/bare-vms/unattended-installation) with preseed, Kickstart, or autoinstall.
 
 ## A long-lived machine of your own
 
