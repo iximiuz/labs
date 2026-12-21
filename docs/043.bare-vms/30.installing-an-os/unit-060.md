@@ -63,5 +63,6 @@ Other ways to get a system that is not in the catalog:
 
 - **Bootstrap it from a live system.** Boot the Arch or Alpine image, partition the disk by hand, and install the target system with its own bootstrap tool (`debootstrap`, `pacstrap`, a stage3 tarball, and so on).
 - **Write a disk image.** Boot any live system, download a raw disk image of the target OS, and `dd` it to `/dev/vda`.
+- **Boot it off your own boot server.** A VM with no image attached boots over PXE. See [Network Boot with PXE and iPXE](/docs/bare-vms/network-boot) for the setup.
 
-In both cases, remember to enable the serial console (`console=ttyS0`) in the boot loader configuration of the new system.
+In all of these cases, remember to enable the serial console (`console=ttyS0`) in the boot loader configuration of the new system.
