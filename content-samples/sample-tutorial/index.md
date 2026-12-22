@@ -1271,6 +1271,27 @@ kind: warning
 ⚠️ Only tutorials with playgrounds can be **started** and **completed** by iximiuz Labs users.
 ::
 
+### Embedding a Start Button
+
+The page always has a **Start tutorial** button in the sidebar, but you can also place one right in the text -
+for instance, after a long theoretical introduction, where the hands-on part begins.
+Use the `start-button` component for that (it takes no parameters):
+
+```markdown
+::start-button
+::
+```
+
+And here is how it looks when rendered:
+
+::start-button
+::
+
+Once the tutorial is started, the button disappears.
+Users who cannot start the tutorial (see [How to Control Tutorial Access](#how-to-control-tutorial-access)) won't see the button at all.
+
+The same component works in challenges and course lessons, too - the button's label is adjusted automatically.
+
 ### Customizing Playground Machines
 
 By default, the tutorial will use all the machines defined in the playground's configuration.
