@@ -10,12 +10,12 @@ kind: unit
 :kind: warning
 ---
 
-**Nested virtualization has been disabled since July 13, 2026.**
+**Playgrounds with nested virtualization are less secure than the regular ones.**
 
-It was turned off following the recently reported guest-to-host escape vulnerabilities in KVM -
-first [Januscape](https://github.com/V4bel/Januscape), and later [Zapscape](https://github.com/V4bel/Zapscape).
-Both VMM backends (Firecracker and Cloud Hypervisor) are available, but until a fix is in place,
-a playground that asks for nested virtualization won't start, so the recipe below is currently non-functional.
+Nested virtualization exposes much more of the host's KVM to the playground VMs.
+Guest-to-host escape vulnerabilities have been found in that part of KVM (see [Januscape](https://github.com/V4bel/Januscape) and [Zapscape](https://github.com/V4bel/Zapscape)).
+To reduce the risk, playgrounds with nested virtualization run on dedicated servers and have [extra limitations](#limitations).
+Don't keep secrets or sensitive data in them.
 ::
 
 ## Motivation
@@ -56,6 +56,20 @@ playground:
     - name: dev-01
       nestedVirt: true
 ```
+
+## Limitations
+
+A playground with nested virtualization turned on for at least one of its VMs has the following limitations:
+
+- It can run for **up to 2 hours**, and the time cannot be extended beyond that.
+- It **cannot be [persistent](/docs/playgrounds/persistent-playgrounds)**. You can only destroy it, so there is no way to stop it and come back to it later.
+
+If you already have a stopped persistent playground with nested virtualization on, you cannot restart or clone it as is.
+Turn nested virtualization off in the playground's settings first. The data on its drives stays intact.
+
+Nested virtualization is also unavailable in [bare VMs](/docs/bare-vms).
+
+These limitations are temporary. They reduce the potential impact of the KVM vulnerabilities until nested virtualization is safe again.
 
 ## Example: Kata Containers on Kubernetes
 
